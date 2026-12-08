@@ -46,7 +46,7 @@ say "6/7 Configuração"
 IP="$(curl -fsS4 https://api.ipify.org || hostname -I | awk '{print $1}')"
 DOMAIN="${DOMAIN:-$(echo "$IP" | tr . -).sslip.io}"
 if [ ! -f $APP/.env ]; then
-  PASS="$(tr -dc 'a-zA-Z0-9' </dev/urandom | head -c 12)"
+  PASS="$(openssl rand -base64 18 | tr -dc a-zA-Z0-9 | cut -c1-12)"
   cat > $APP/.env <<EOF
 PORT=3000
 TZ=America/Sao_Paulo
